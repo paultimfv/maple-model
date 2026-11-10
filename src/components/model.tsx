@@ -33,7 +33,7 @@ function run(inp: ModelInputs, p: Params, steady = false): Row[] {
     if (i === 0) {
       rhRev = inp.syrupOnEarn * FEE_ON_SYRUP; coreRev = inp.ttmOnchain - rhRev; offRev = inp.ttmOffchain; mcap = inp.mcap;
     } else {
-      coreRev = ((core[i - 1] + core[i]) / 2) * inp.utilization * p.takeRate;   // loans = deposits × utilization
+      coreRev = ((core[i - 1] + core[i]) / 2) * p.takeRate;
       rhRev = ((syrup[i - 1] + syrup[i]) / 2) * FEE_ON_SYRUP;
       offRev = p.offchainMonthly * 12;
     }
@@ -137,7 +137,7 @@ export default function Model({ inp }: { inp: ModelInputs }) {
           <Slider id="s2028" label="Stablecoins in 2028" value={p.s2028} min={0.4e12} max={4e12} step={0.1e12} fmt={usd} onChange={set("s2028")} hint="Bessent: $2T" />
           <div className="border-t border-line pt-4 text-[13px] font-bold tracking-tight text-ink">Maple</div>
           <Slider id="share" label="Maple core share of stablecoins" value={p.coreShare} min={0.002} max={0.012} step={0.0001} fmt={(v) => pct(v)} onChange={set("coreShare")} hint={`Today ${pct(base.coreShare)} · end-2025 ${pct(inp.coreShare2025)}`} />
-          <Slider id="take" label="Take rate (Maple's cut ÷ loans)" value={p.takeRate} min={0.004} max={0.014} step={0.0001} fmt={(v) => pct(v)} onChange={set("takeRate")} hint={`Last 3 months ${pct(inp.takeRateQ)}`} />
+          <Slider id="take" label="Core take rate (revenue ÷ deposits)" value={p.takeRate} min={0.004} max={0.014} step={0.0001} fmt={(v) => pct(v)} onChange={set("takeRate")} hint={`Last 3 months ${pct(inp.takeRateQ)}`} />
           <Slider id="off" label="Offchain revenue per month" value={p.offchainMonthly} min={0} max={1.5e6} step={25000} fmt={usd} onChange={set("offchainMonthly")} hint={`Last 3 months ${usd(inp.offchainMonthlyQ)} · trailing year ${usd(inp.ttmOffchain / 12)}`} />
           <div className="border-t border-line pt-4 text-[13px] font-bold tracking-tight text-ink">Robinhood Earn</div>
           <Slider id="earn" label="Earn TVL in 2030" value={p.earn2030} min={0.5e9} max={20e9} step={0.5e9} fmt={usd} onChange={set("earn2030")} hint={`Today ${usd(inp.earnTvl)}`} />
@@ -198,7 +198,6 @@ export default function Model({ inp }: { inp: ModelInputs }) {
                 {([
                   ["Stablecoins", (r: Row) => usd(r.stablecoins)],
                   ["Maple deposits", (r: Row) => usd(r.deposits)],
-                  ["Maple loans", (r: Row) => usd(r.core * inp.utilization + r.syrup)],
                   ["  syrupUSDG on Earn", (r: Row) => usd(r.syrup)],
                   ["Robinhood Earn TVL", (r: Row) => usd(r.earn)],
                   ["Core credit revenue", (r: Row) => usd(r.coreRev)],
