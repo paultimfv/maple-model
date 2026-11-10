@@ -12,17 +12,14 @@ export default async function Page() {
       <main className="page-main">
         <header className="hero">
           <h1 className="hero-t">SYRUP model</h1>
-          <p className="hero-l">Maple&apos;s revenue is the dollars it lends times the cut it keeps. This grows the dollars with the stablecoin market and Robinhood Earn, applies Maple&apos;s measured take rates, and prices SYRUP at a revenue multiple. Move the sliders to test your own view.</p>
           <p className="hero-s"><span className="live">Inputs as of <b>{inp.asOf}</b></span><span>maple-pipeline, onchain</span><span>Updated daily</span></p>
         </header>
 
-        <p className="lead-f">Today SYRUP is <b>${inp.price.toFixed(3)}</b>, a <b>{fmtUsd(inp.mcap)}</b> market cap at <b>{(inp.mcap / inp.ttmRevenue).toFixed(1)}x</b> Maple&apos;s trailing-year revenue of <b>{fmtUsd(inp.ttmRevenue)}</b>. That revenue is <b>{fmtUsd(inp.deposits)}</b> of deposits at a <b>{(inp.takeRateQ * 100).toFixed(2)}%</b> take rate, plus offchain. Below, the same sum run to 2030.</p>
 
         <Model inp={inp} />
 
         <section className="blk">
           <h2 className="blk-t">Where the revenue comes from</h2>
-          <p className="blk-l">The model&apos;s revenue lines, as they run through Maple today. Select a box to trace it.</p>
           <Diagrams figs={[{ id: "d6", title: "Revenue to buybacks", lede: "Four sources add up to one monthly number. MIP-021 sends a tiered share of it to SYRUP buybacks.", source: "maple.finance/transparency; onchain fees and buyback wallet (Ethereum)" }]} />
         </section>
 
