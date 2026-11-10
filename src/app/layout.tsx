@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Schibsted_Grotesk, Geist_Mono } from "next/font/google";
 import Ask from "@/components/ask";
 import "./globals.css";
 
-const sans = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
+const sans = Schibsted_Grotesk({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--font-body" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
 
 export const metadata: Metadata = {
@@ -20,7 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body className="bg-page text-ink antialiased">
         {children}
-        <footer className="mx-auto max-w-6xl border-t border-line px-4 py-6 font-mono text-[11px] text-muted">
+        <footer className="mx-auto mt-16 max-w-6xl border-t-2 border-ink px-4 py-6 text-[12px] text-muted">
           Paul Timofeev. Inputs from <a className="underline" href="https://github.com/paultimfv/maple-pipeline">maple-pipeline</a>, refreshed daily. Dashboard: <a className="underline" href="https://maple-robinhood.vercel.app">maple-robinhood.vercel.app</a>. Not investment advice.
         </footer>
         <Ask site="maple-model" title="the SYRUP model" suggestions={["What are the model's starting assumptions?", "What P/S multiple does the model start with?", "How are buybacks calculated?"]} />
