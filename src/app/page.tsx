@@ -16,6 +16,8 @@ export default async function Page() {
           <p className="hero-s"><span className="live">Inputs as of <b>{inp.asOf}</b></span><span>maple-pipeline, onchain</span><span>Updated daily</span></p>
         </header>
 
+        <p className="lead-f">Today SYRUP is <b>${inp.price.toFixed(3)}</b>, a <b>{fmtUsd(inp.mcap)}</b> market cap at <b>{(inp.mcap / inp.ttmRevenue).toFixed(1)}x</b> Maple&apos;s trailing-year revenue of <b>{fmtUsd(inp.ttmRevenue)}</b>. That revenue is <b>{fmtUsd(inp.deposits)}</b> of deposits at a <b>{(inp.takeRateQ * 100).toFixed(2)}%</b> take rate, plus offchain. Below, the same sum run to 2030.</p>
+
         <Model inp={inp} />
 
         <section className="blk">

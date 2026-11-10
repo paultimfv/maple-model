@@ -246,3 +246,5 @@ input[type="checkbox"] { accent-color: var(--accent); }
 /* the model's answer: one figure, set in the desk mono, not a poster */
 .mm-price { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: clamp(44px, 5.4vw, 64px); font-weight: 500; line-height: 0.95; letter-spacing: -0.04em; color: var(--ink); }
 .method-b { display: grid; gap: 8px; max-width: 80ch; font-size: 12.5px; line-height: 1.65; color: var(--ink-2); }
+.lead-f { max-width: 52ch; margin-top: -40px; font-size: clamp(19px, 2vw, 23px); line-height: 1.4; color: var(--ink-2); text-wrap: pretty; }
+.lead-f b { font-family: var(--font-num); font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
