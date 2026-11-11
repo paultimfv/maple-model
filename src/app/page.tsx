@@ -1,34 +1,27 @@
-import { modelInputs } from "@/lib/queries";
 import Model from "@/components/model";
 import { Diagrams } from "@/components/exhibit";
-import { fmtUsd, fmtPct } from "@/lib/fmt";
 
-export const dynamic = "force-dynamic";
-
-export default async function Page() {
-  const inp = await modelInputs();
+export default function Page() {
   return (
     <div className="page page-solo">
       <main className="page-main">
         <header className="hero">
           <h1 className="hero-t">SYRUP model</h1>
-          <p className="hero-s"><span className="live">Inputs as of <b>{inp.asOf}</b></span><span>maple-pipeline, onchain</span><span>Updated daily</span></p>
+          <p className="hero-s"><span className="live">Base model of <b>10 Nov 2026</b></span><span>Actuals to 31 Oct 2026</span><span>Move the settings to change the forecast</span></p>
         </header>
 
-
-        <Model inp={inp} />
+        <Model />
 
         <section className="blk">
           <h2 className="blk-t">Where the revenue comes from</h2>
-          <Diagrams figs={[{ id: "d6", title: "Revenue to buybacks", lede: "Four sources add up to one monthly number. MIP-021 sends a tiered share of it to SYRUP buybacks.", source: "maple.finance/transparency; onchain fees and buyback wallet (Ethereum)" }]} />
+          <Diagrams figs={[{ id: "d6", title: "Revenue to buybacks", lede: "Every revenue line adds up to one monthly number. MIP-021 sends a tiered share of it to SYRUP buybacks.", source: "maple.finance/transparency; onchain fees and buyback wallet (Ethereum)" }]} />
         </section>
 
         <section className="blk blk-data">
           <h2 className="blk-t">Data and method</h2>
           <div className="method-b">
-            <p><span className="text-ink">Model.</span> Core deposits = stablecoins × Maple&apos;s core share. syrupUSDG on Earn = Earn TVL × syrupUSDG&apos;s share of Earn. Revenue = average core deposits × core take rate + average syrupUSDG × Maple&apos;s fee (0.746%: lenders earn 4.95%, Maple keeps 13.1% of interest) + offchain revenue. Buybacks follow MIP-021 (10% of monthly revenue under $1.5M, 20% to $2M, 30% above). Market cap = revenue × P/S; price = market cap ÷ circulating supply.</p>
-            <p><span className="text-ink">Today&apos;s inputs.</span> Stablecoins {fmtUsd(inp.stablecoins)}; Maple deposits {fmtUsd(inp.deposits)} (onchain, latest month-end); syrupUSDG on Robinhood Chain {fmtUsd(inp.syrupOnEarn)}; Earn TVL {fmtUsd(inp.earnTvl)}; trailing-12m revenue {fmtUsd(inp.ttmRevenue)} ({fmtUsd(inp.ttmOnchain)} onchain + {fmtUsd(inp.ttmOffchain)} offchain); core take rate {fmtPct(inp.takeRateQ)} (last 3 months); market cap {fmtUsd(inp.mcap)}; circulating supply {(inp.supply / 1e6).toFixed(0)}M.</p>
-            <p><span className="text-ink">Paths.</span> 2027 and 2029 stablecoins sit at the geometric midpoint of the years around them. Earn TVL grows at the constant rate that reaches the 2030 setting. Not investment advice.</p>
+            <p><span className="text-ink">Chain.</span> Stablecoin supply → yield-bearing stablecoins (share of supply) → syrupUSD (Maple&apos;s share of those) → loan book (deposits, 1.26× syrupUSD as in 2026) → loans (× utilization) → revenue (average loans over the year × take rate) → buybacks (MIP-021: 10% of monthly revenue under $1.5M, 20% to $2M, 30% above) → FDV (revenue × P/S) → price (FDV ÷ circulating supply).</p>
+            <p><span className="text-ink">Actuals.</span> 2024, 2025 and 2026 to 31 Oct, from maple-pipeline and Maple&apos;s reported revenue. The 2026 take rate is annualised (365 ÷ 304 days). Stablecoin supply compounds at a constant rate to the 2030 setting. Not investment advice.</p>
           </div>
         </section>
       </main>
