@@ -2,7 +2,7 @@
 import { modelInputs } from "@/lib/queries";
 import { fromJson, contextResponse } from "@/lib/ask-context";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 21600; // data updates daily; cache 6h so each view does not query Neon
 
 export async function GET() {
   const inp = await modelInputs();
