@@ -21,7 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="bg-page text-ink antialiased">
         {children}
         <footer className="mx-auto mt-16 max-w-6xl border-t-2 border-ink px-4 py-6 text-[12px] text-muted">
-          Paul Timofeev. Inputs refreshed daily. Dashboard: <a className="underline" href="https://maple.paultimofeev.com">maple.paultimofeev.com</a>. Not investment advice.
+          Paul Timofeev. Inputs from <a className="underline" href="https://github.com/paultimfv/maple-pipeline">maple-pipeline</a>, refreshed daily. Dashboard: <a className="underline" href="https://maple.paultimofeev.com">maple.paultimofeev.com</a>. Not investment advice.
         </footer>
         <Ask site="maple-model" title="the SYRUP model" suggestions={["What are the model's starting assumptions?", "What P/S multiple does the model start with?", "How are buybacks calculated?"]} />
       </body>
