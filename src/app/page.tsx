@@ -21,7 +21,7 @@ export default function Page() {
           <h2 className="blk-t">Data and method</h2>
           <div className="method-b">
             <p><span className="text-ink">Chain.</span> Stablecoin supply → yield-bearing stablecoins (share of supply) → syrupUSD (Maple&apos;s share of those) → loan book (deposits, 1.26× syrupUSD as in 2026) → loans (× utilization) → revenue (average loans over the year × take rate) → buybacks (MIP-021: 10% of monthly revenue under $1.5M, 20% to $2M, 30% above) → FDV (revenue × P/S) → price (FDV ÷ circulating supply).</p>
-            <p><span className="text-ink">Actuals.</span> 2024, 2025 and 2026 to 31 Oct, from maple-pipeline and Maple&apos;s reported revenue. The 2026 take rate is annualised (365 ÷ 304 days). Stablecoin supply compounds at a constant rate to the 2030 setting. Not investment advice.</p>
+            <p><span className="text-ink">Actuals.</span> 2024, 2025 and 2026 to 31 Oct, from maple-pipeline and Maple&apos;s reported revenue. The 2026 take rate is annualised (365 ÷ 304 days). Stablecoin supply compounds at a constant rate to the 2030 setting.</p>
           </div>
         </section>
       </main>
