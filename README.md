@@ -2,7 +2,7 @@
 
 Interactive SYRUP valuation model. Starting inputs are read from the Postgres tables built by [maple-pipeline](https://github.com/paultimfv/maple-pipeline).
 
-Live: https://maple-model.vercel.app
+Live: https://syrupmodel.paultimofeev.com
 
 ## Model
 
